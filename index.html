@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>鎌ヶ谷 3Dマップ 試作</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #b9d3e8; font-family: system-ui, "Hiragino Sans", sans-serif; }
+    canvas { display: block; touch-action: none; }
+    #bar { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; background: rgba(255,255,255,.92); padding: 6px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.2); z-index: 3; }
+    #bar button { white-space: nowrap; font: 600 14px system-ui, "Hiragino Sans", sans-serif; padding: 9px 12px; border: 0; border-radius: 7px; background: #e6e9ee; color: #222; cursor: pointer; }
+    #bar button.on { background: #1f5fbf; color: #fff; }
+    #help { position: fixed; bottom: 34px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.65); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 14px; white-space: nowrap; z-index: 3; pointer-events: none; }
+    #help b { color: #ffd76a; font-weight: 600; }
+    #pos { position: fixed; top: 64px; right: 10px; color: #fff; background: rgba(0,0,0,.55); font: 12px/1.45 ui-monospace, Menlo, monospace; padding: 4px 8px; border-radius: 6px; z-index: 3; cursor: pointer; white-space: pre; max-width: 92vw; overflow: hidden; }
+    #pos.hide, #posOpen.hide { display: none; }
+    #pos { padding-right: 34px !important; }
+    #posX { position: absolute; top: 2px; right: 2px; width: 28px; height: 28px; border: 0; border-radius: 6px; background: rgba(255,255,255,.18); color: #fff; font: 18px/28px sans-serif; padding: 0; cursor: pointer; }
+    #posOpen { position: fixed; top: 64px; right: 10px; z-index: 3; border: 0; border-radius: 6px; background: rgba(0,0,0,.55); color: #fff; font: 12px sans-serif; padding: 6px 10px; cursor: pointer; }
+    @media (pointer: coarse) { #posOpen { top: calc(env(safe-area-inset-top) + 100px); right: 6px; } }
+    @media (orientation: landscape) and (pointer: coarse) { #posOpen { top: 56px !important; } }
+    #stat { position: fixed; top: 10px; left: 10px; color: #fff; background: rgba(0,0,0,.45); font-size: 12px; padding: 4px 8px; border-radius: 6px; z-index: 3; pointer-events: none; }
+    #attr { position: fixed; right: 6px; bottom: 4px; color: #222; font-size: 11px; background: rgba(255,255,255,.75); padding: 2px 6px; border-radius: 4px; z-index: 3; }
+    #labels { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+    .lb { pointer-events: auto; cursor: pointer; position: absolute; transform: translate(-50%, -100%); white-space: nowrap; font-weight: 600; color: #1a1a1a; background: rgba(255,255,255,.88); border-radius: 5px; padding: 2px 7px; font-size: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+    .lb.r1 { font-size: 14px; background: rgba(31,95,191,.9); color: #fff; }
+    .lb.r0 { font-size: 15px; background: rgba(214,92,24,.95); color: #fff; }
+    .lb small { font-weight: 400; opacity: .75; margin-right: 4px; }
+    #hud { position: fixed; top: 66px; left: 50%; transform: translateX(-50%); color: #fff; background: rgba(0,0,0,.55); padding: 6px 12px; border-radius: 8px; font: 600 14px system-ui, "Hiragino Sans", sans-serif; z-index: 3; pointer-events: none; display: none; white-space: nowrap; }
+    #hud.show { display: block; }
+    #hud .it { color: #ff6b6b; }
+    #surf { position: fixed; left: 10px; top: 40px; padding: 3px 10px; border-radius: 12px; font: 700 13px system-ui, "Hiragino Sans", sans-serif; z-index: 3; display: none; pointer-events: none; }
+    #surf.road { background: #3f4145; color: #fff; border: 2px solid #e2e0d8; }
+    #surf.off { background: #6f9a5a; color: #fff; border: 2px solid #fff; }
+    #cross, #hitmark { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #fff; font: 300 28px system-ui; text-shadow: 0 0 3px #000; z-index: 3; pointer-events: none; display: none; }
+    #hitmark { color: #ff4040; font-weight: 700; font-size: 34px; }
+    #netp { position: fixed; top: 64px; right: 10px; width: 280px; background: rgba(255,255,255,.95); border-radius: 10px; padding: 10px 12px; font: 13px system-ui, "Hiragino Sans", sans-serif; z-index: 4; box-shadow: 0 2px 10px rgba(0,0,0,.25); display: none; }
+    #netp.show { display: block; }
+    #fightMenu { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,.96); border-radius: 12px; padding: 12px; z-index: 5; box-shadow: 0 2px 12px rgba(0,0,0,.3); display: none; font: 14px system-ui, "Hiragino Sans", sans-serif; text-align: center; }
+    #fightMenu.show { display: block; }
+    @media (orientation: portrait) and (pointer: coarse) { #pos, #posOpen { top: calc(env(safe-area-inset-top) + 142px) !important; } #stam { bottom: calc(env(safe-area-inset-bottom) + 104px) !important; } }
+    #fightMenu button { display: block; width: 220px; margin: 6px auto; padding: 10px; border: 0; border-radius: 8px; background: #1f5fd6; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    #fightMenu #fmClose { background: #e4e6ea; color: #333; font-weight: 400; }
+    #netp .row { margin-top: 6px; }
+    #netp input { width: 90px; font-size: 14px; padding: 3px 5px; }
+    #netp .note { margin-top: 6px; color: #666; font-size: 11px; }
+    #plist div { margin-top: 2px; }
+    #acts { position: fixed; right: calc(14px + env(safe-area-inset-right)); bottom: calc(118px + env(safe-area-inset-bottom)); display: none; flex-direction: column; gap: 10px; z-index: 4; }
+    #acts.show { display: flex; }
+    #stam { position: fixed; left: 50%; bottom: calc(64px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: 160px; height: 7px; border-radius: 4px; background: rgba(0,0,0,.35); display: none; z-index: 4; overflow: hidden; }
+    #stam.show { display: block; }
+    #stamF { height: 100%; width: 100%; background: #f2c14e; }
+    @media (orientation: landscape) and (pointer: coarse) { #acts { flex-direction: row; flex-wrap: wrap-reverse; justify-content: flex-end; width: 260px; bottom: calc(18px + env(safe-area-inset-bottom)); } #acts button { width: 78px; height: 48px; } #joy { bottom: calc(24px + env(safe-area-inset-bottom)); } #help { display: none !important; } #pos { font-size: 8.5px !important; top: 56px !important; } #stam { bottom: calc(10px + env(safe-area-inset-bottom)); } }
+    #acts button { width: 76px; height: 54px; border-radius: 27px; border: 0; background: rgba(31,95,191,.85); color: #fff; font: 700 15px system-ui, "Hiragino Sans", sans-serif; touch-action: none; display: none; }
+    #acts button.show { display: block; }
+    body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    /* スマホ: 左下のスティックで前後・向き、画面のドラッグで見回す */
+    #joy { position: fixed; left: calc(18px + env(safe-area-inset-left)); bottom: calc(118px + env(safe-area-inset-bottom)); width: 130px; height: 130px; border-radius: 50%;
+           background: rgba(255,255,255,.28); border: 2px solid rgba(255,255,255,.75); z-index: 4; touch-action: none; display: none; }
+    #joy.show { display: block; }
+    #knob { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(31,95,191,.85); box-shadow: 0 2px 6px rgba(0,0,0,.3); pointer-events: none; }
+    @media (max-width: 700px) {
+      #bar { top: calc(8px + env(safe-area-inset-top)); padding: 4px; gap: 4px; }
+      #bar { flex-wrap: wrap; justify-content: center; width: calc(100% - 24px); box-sizing: border-box; }
+      #bar button { font-size: 12px; padding: 8px 7px; white-space: nowrap; }
+      #hud { top: 104px; font-size: 13px; }
+      #netp { top: 104px; right: 8px; left: 8px; width: auto; }
+      #help { white-space: normal; width: calc(100% - 40px); box-sizing: border-box; font-size: 12px; bottom: calc(46px + env(safe-area-inset-bottom)); text-align: center; }
+      #stat { top: auto; bottom: calc(4px + env(safe-area-inset-bottom)); left: 6px; font-size: 10px; }
+      #pos { font-size: 9.5px; top: calc(env(safe-area-inset-top) + 100px); right: 6px; padding: 3px 6px; }
+      #attr { font-size: 9px; max-width: 60%; }
+      .lb { font-size: 11px; } .lb.r1 { font-size: 12px; } .lb.r0 { font-size: 13px; }
+    }
+  </style>
+  <script type="module" crossorigin src="./assets/index-DuYI2oIK.js"></script>
+</head>
+<body>
+  <div id="bar">
+    <button id="bWalk">街を歩く</button>
+    <button id="bFly" class="on">上から見る</button>
+    <button id="bHome">出発地点に戻る</button>
+    <button id="bTag">鬼ごっこ</button>
+    <button id="bArena">対戦</button>
+    <button id="bNet">オンライン</button>
+  </div>
+  <div id="hud"></div>
+  <div id="surf"></div>
+  <div id="cross">+</div>
+  <div id="hitmark">×</div>
+  <div id="fightMenu"><div>どこで対戦する？</div><button id="fmSchool">中部小で対戦</button><button id="fmArena">架空の対戦マップ</button><button id="fmClose">やめる</button></div>
+  <div id="netp">
+    <div><b>オンラインで一緒に遊ぶ</b></div>
+    <div class="row">部屋コード <input id="room" maxlength="12" autocomplete="off"> <button id="bJoin">入る</button> <button id="bLeave">出る</button></div>
+    <div class="row">キャラ <select id="who"></select></div>
+    <div class="row">名前 <input id="nick" maxlength="10" autocomplete="off"></div>
+    <div id="netst">まだ部屋に入っていません</div>
+    <div id="plist"></div>
+    <div class="note">最初は部屋「dantees」。みんな「入る」を押せば同じ部屋で遊べます。別の部屋にしたいときはコードを変えて友達に伝えてください。</div>
+  </div>
+  <div id="labels"></div>
+  <div id="stat">読み込み中…</div>
+  <div id="pos" title="タップで位置をコピー"><span id="posT"></span><button id="posX" title="消す" aria-label="位置の表示を消す">×</button></div>
+  <button id="posOpen" class="hide" title="位置を表示">位置</button>
+  <div id="help">読み込み中…</div>
+  <div id="attr"></div>
+  <div id="joy"><div id="knob"></div></div>
+  <div id="acts"><button id="aView">視点</button><button id="aCrouch">しゃがむ</button><button id="aBike">乗る</button><button id="aShoot">撃つ</button><button id="aThrow">投げる</button><button id="aRun">ダッシュ</button><button id="aJump">ジャンプ</button></div>
+  <div id="stam"><div id="stamF"></div></div>
+</body>
+</html>

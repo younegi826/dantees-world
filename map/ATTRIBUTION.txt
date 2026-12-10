@@ -1,0 +1,4 @@
+この地図データは次のデータを加工して作成しています。
+- OpenStreetMap: © OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)
+- 国土地理院 ベクトルタイル（optimal_bvmap）・標高タイル（dem5a / dem）・シームレス空中写真（seamlessphoto）を加工して作成
+  (https://maps.gsi.go.jp/development/ichiran.html)
