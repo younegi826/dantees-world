@@ -51,6 +51,25 @@
     #gtimer { position: fixed; top: 104px; left: 50%; transform: translateX(-50%); z-index: 4; background: rgba(0,0,0,.6); color: #fff; font: 700 16px system-ui, sans-serif; padding: 4px 12px; border-radius: 8px; display: none; }
     #gtimer.show { display: block; } #gtimer.warn { background: rgba(200,40,40,.85); }
     @media (orientation: portrait) and (pointer: coarse) { #gameDlg, #gres { top: calc(env(safe-area-inset-top) + 100px); } #gtimer { top: calc(env(safe-area-inset-top) + 226px); } }
+    #setp { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,.97); border-radius: 12px; padding: 12px 14px; z-index: 7; box-shadow: 0 2px 14px rgba(0,0,0,.3); display: none; font: 14px system-ui, "Hiragino Sans", sans-serif; text-align: center; min-width: 270px; max-width: 92vw; color: #222; max-height: calc(100vh - 80px); overflow-y: auto; }
+    #setp.show { display: block; } #setp .row { margin: 9px 0 3px; } #setp .lab { font-size: 12px; color: #666; margin-bottom: 4px; }
+    #setp .row button { border: 1px solid #c8ccd2; background: #fff; border-radius: 8px; padding: 7px 10px; margin: 2px; font: inherit; cursor: pointer; }
+    #setp .row button.on { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+    #setp .note { font-size: 11px; color: #777; margin-top: 8px; }
+    #setX { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: #e4e6ea; color: #333; font: 20px/32px sans-serif; padding: 0; cursor: pointer; }
+    #gameDlg .row button[data-lv] { padding: 5px 9px; }
+    #mmap { position: fixed; left: 10px; top: 96px; width: 150px; height: 150px; border-radius: 10px; border: 2px solid rgba(255,255,255,.85); box-shadow: 0 1px 6px rgba(0,0,0,.4); z-index: 3; display: none; cursor: pointer; }
+    #mmOpen { position: fixed; left: 10px; top: 96px; z-index: 3; display: none; border: 0; border-radius: 8px; padding: 5px 9px; background: rgba(0,0,0,.55); color: #fff; font: 700 12px system-ui, sans-serif; }
+    @media (orientation: portrait) and (pointer: coarse) { #mmap { top: calc(env(safe-area-inset-top) + 182px); width: 112px; height: 112px; } #mmOpen { top: calc(env(safe-area-inset-top) + 182px); } }
+    @media (orientation: landscape) and (pointer: coarse) { #mmap { top: 58px; width: 76px; height: 76px; } #mmOpen { top: 58px; } }
+    #srch { position: fixed; inset: 0; pointer-events: none; z-index: 3; }
+    #srch .sm { position: absolute; transform: translate(-50%, -50%); text-align: center; display: none; }
+    #srch .sm i { display: block; width: 0; height: 0; margin: 0 auto; border-left: 11px solid transparent; border-right: 11px solid transparent; border-bottom: 18px solid #ff3030; filter: drop-shadow(0 0 3px #000); }
+    #srch .sm span { display: block; margin-top: 2px; color: #fff; background: rgba(200,20,20,.85); border-radius: 6px; padding: 1px 6px; font: 700 12px system-ui, sans-serif; white-space: nowrap; }
+    #srchHint { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: rgba(200,20,20,.8); color: #fff; font: 700 13px system-ui, sans-serif; padding: 4px 10px; border-radius: 8px; display: none; z-index: 3; pointer-events: none; }
+    #blind { position: fixed; inset: 0; background: rgba(0,0,0,.93); color: #fff; z-index: 5; display: none; flex-direction: column; align-items: center; justify-content: center; font: 700 18px system-ui, "Hiragino Sans", sans-serif; pointer-events: none; }
+    #blind.show { display: flex; } #blind b { font-size: 72px; margin: 8px 0; } #blind .s { font-size: 13px; color: #bbb; font-weight: 400; }
+    #acts #aSearch { background: rgba(200,30,30,.88); } #acts #aSpec { background: rgba(90,90,90,.88); font-size: 13px; }
     #netX { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: #e4e6ea; color: #333; font: 20px/32px sans-serif; padding: 0; cursor: pointer; }
     @media (orientation: portrait) and (pointer: coarse) { #pos, #posOpen { top: calc(env(safe-area-inset-top) + 142px) !important; } #stam { bottom: calc(env(safe-area-inset-bottom) + 104px) !important; } }
     #netp .row { margin-top: 6px; }
@@ -84,7 +103,7 @@
       .lb { font-size: 11px; } .lb.r1 { font-size: 12px; } .lb.r0 { font-size: 13px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-B69xhg_H.js"></script>
+  <script type="module" crossorigin src="./assets/index-Nm9QszHW.js"></script>
 </head>
 <body>
   <div id="bar">
@@ -94,6 +113,7 @@
     <button id="bTag">鬼ごっこ</button>
     <button id="bArena">対戦</button>
     <button id="bNet">オンライン</button>
+    <button id="bSet">設定</button>
   </div>
   <div id="hud"></div>
   <div id="surf"></div>
@@ -103,9 +123,19 @@
     <div class="row"><div class="lab">あそびかた</div><span id="gdSub"></span><div id="gdRule"></div></div>
     <div class="row"><div class="lab">制限時間</div><button data-t="180">3分</button><button data-t="300">5分</button><button data-t="600">10分</button><button data-t="0">なし</button></div>
     <div class="row"><div class="lab">NPC（コンピューターの相手）</div><button data-n="1">あり</button><button data-n="0">なし</button></div>
+    <div class="row" id="gdLv"><div class="lab">NPCの強さ</div><button data-lv="0">弱い</button><button data-lv="1">ふつう</button><button data-lv="2">強い</button></div>
     <div id="gdNote"></div><button id="gdGo">はじめる</button><button id="gdNo">やめる</button></div>
   <div id="gres"><b id="grTitle">終了</b><div id="grList"></div><button id="grClose">閉じる</button></div>
   <div id="gtimer"></div><div id="fx"></div>
+  <div id="setp"><div><b>設定</b><button id="setX" title="閉じる" aria-label="閉じる">×</button></div>
+    <div class="row"><div class="lab">軽いモード（古いスマホ向け: 影なし・遠くを省く・画質を下げる）</div><button data-l="0">オフ</button><button data-l="1">オン</button></div>
+    <div class="row"><div class="lab">音</div><button data-sn="1">オン</button><button data-sn="0">オフ</button></div>
+    <div class="row"><div class="lab">NPCの強さ</div><button data-lv="0">弱い</button><button data-lv="1">ふつう</button><button data-lv="2">強い</button></div>
+    <div class="row"><button id="bUnstuck">動けなくなったら（近くの歩ける所へ）</button></div>
+    <div class="note">ミニマップは押すと隠れます（左上の「地図」でまた出る）。PC: F=サーチ（鬼・警察）、C=観戦</div></div>
+  <canvas id="mmap" width="150" height="150" title="押すと隠す"></canvas><button id="mmOpen">地図</button>
+  <div id="srch"></div><div id="srchHint">F キーでサーチ（逃げている人の位置）</div>
+  <div id="blind"><div>鬼は数えています</div><b id="blindT">20</b><div class="s">みんなが隠れるまで待ってね</div></div>
   <div id="netp">
     <div><b>オンラインで一緒に遊ぶ</b><button id="netX" title="閉じる" aria-label="閉じる">×</button></div>
     <div class="row">部屋コード <input id="room" maxlength="12" autocomplete="off"> <button id="bJoin">入る</button> <button id="bLeave">出る</button></div>
@@ -122,7 +152,7 @@
   <div id="help">読み込み中…</div>
   <div id="attr"></div>
   <div id="joy"><div id="knob"></div></div>
-  <div id="acts"><button id="aView">視点</button><button id="aCrouch">しゃがむ</button><button id="aBike">乗る</button><button id="aShoot">撃つ</button><button id="aThrow">ナイフ</button><button id="aRun">ダッシュ</button><button id="aJump">ジャンプ</button></div>
+  <div id="acts"><button id="aView">視点</button><button id="aCrouch">しゃがむ</button><button id="aBike">乗る</button><button id="aShoot">撃つ</button><button id="aThrow">ナイフ</button><button id="aRun">ダッシュ</button><button id="aSearch">サーチ</button><button id="aSpec">観戦</button><button id="aJump">ジャンプ</button></div>
   <div id="stam"><div id="stamF"></div></div>
 </body>
 </html>
