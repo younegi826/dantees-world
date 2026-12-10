@@ -38,11 +38,7 @@
     #netp { position: fixed; top: 64px; right: 10px; width: 280px; background: rgba(255,255,255,.95); border-radius: 10px; padding: 10px 12px; font: 13px system-ui, "Hiragino Sans", sans-serif; z-index: 4; box-shadow: 0 2px 10px rgba(0,0,0,.25); display: none; }
     #netp.show { display: block; }
     #netX { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: #e4e6ea; color: #333; font: 20px/32px sans-serif; padding: 0; cursor: pointer; }
-    #fightMenu { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,.96); border-radius: 12px; padding: 12px; z-index: 5; box-shadow: 0 2px 12px rgba(0,0,0,.3); display: none; font: 14px system-ui, "Hiragino Sans", sans-serif; text-align: center; }
-    #fightMenu.show { display: block; }
     @media (orientation: portrait) and (pointer: coarse) { #pos, #posOpen { top: calc(env(safe-area-inset-top) + 142px) !important; } #stam { bottom: calc(env(safe-area-inset-bottom) + 104px) !important; } }
-    #fightMenu button { display: block; width: 220px; margin: 6px auto; padding: 10px; border: 0; border-radius: 8px; background: #1f5fd6; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
-    #fightMenu #fmClose { background: #e4e6ea; color: #333; font-weight: 400; }
     #netp .row { margin-top: 6px; }
     #netp input { width: 90px; font-size: 14px; padding: 3px 5px; }
     #netp .note { margin-top: 6px; color: #666; font-size: 11px; }
@@ -74,7 +70,7 @@
       .lb { font-size: 11px; } .lb.r1 { font-size: 12px; } .lb.r0 { font-size: 13px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-Bih1nVgn.js"></script>
+  <script type="module" crossorigin src="./assets/index-C9Ud2JQo.js"></script>
 </head>
 <body>
   <div id="bar">
@@ -89,7 +85,6 @@
   <div id="surf"></div>
   <div id="cross">+</div>
   <div id="hitmark">×</div>
-  <div id="fightMenu"><div>どこで対戦する？</div><button id="fmSchool">中部小で対戦</button><button id="fmArena">架空の対戦マップ</button><button id="fmClose">やめる</button></div>
   <div id="netp">
     <div><b>オンラインで一緒に遊ぶ</b><button id="netX" title="閉じる" aria-label="閉じる">×</button></div>
     <div class="row">部屋コード <input id="room" maxlength="12" autocomplete="off"> <button id="bJoin">入る</button> <button id="bLeave">出る</button></div>
@@ -106,7 +101,7 @@
   <div id="help">読み込み中…</div>
   <div id="attr"></div>
   <div id="joy"><div id="knob"></div></div>
-  <div id="acts"><button id="aView">視点</button><button id="aCrouch">しゃがむ</button><button id="aBike">乗る</button><button id="aShoot">撃つ</button><button id="aThrow">投げる</button><button id="aRun">ダッシュ</button><button id="aJump">ジャンプ</button></div>
+  <div id="acts"><button id="aView">視点</button><button id="aCrouch">しゃがむ</button><button id="aBike">乗る</button><button id="aShoot">撃つ</button><button id="aThrow">ナイフ</button><button id="aRun">ダッシュ</button><button id="aJump">ジャンプ</button></div>
   <div id="stam"><div id="stamF"></div></div>
 </body>
 </html>
