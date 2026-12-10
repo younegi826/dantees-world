@@ -57,7 +57,7 @@
     #setp .row button.on { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
     #setp .note { font-size: 11px; color: #777; margin-top: 8px; }
     #setX { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: #e4e6ea; color: #333; font: 20px/32px sans-serif; padding: 0; cursor: pointer; }
-    #gameDlg .row button[data-lv] { padding: 5px 9px; }
+    #gameDlg .row button[data-lv], #gameDlg .row button[data-on], #gameDlg .row button[data-w] { padding: 5px 9px; }
     #mmap { position: fixed; left: 10px; top: 96px; width: 150px; height: 150px; border-radius: 10px; border: 2px solid rgba(255,255,255,.85); box-shadow: 0 1px 6px rgba(0,0,0,.4); z-index: 3; display: none; cursor: pointer; }
     #mmOpen { position: fixed; left: 10px; top: 96px; z-index: 3; display: none; border: 0; border-radius: 8px; padding: 5px 9px; background: rgba(0,0,0,.55); color: #fff; font: 700 12px system-ui, sans-serif; }
     @media (orientation: portrait) and (pointer: coarse) { #mmap { top: calc(env(safe-area-inset-top) + 182px); width: 112px; height: 112px; } #mmOpen { top: calc(env(safe-area-inset-top) + 182px); } }
@@ -81,7 +81,7 @@
     #stam { position: fixed; left: 50%; bottom: calc(64px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: 160px; height: 7px; border-radius: 4px; background: rgba(0,0,0,.35); display: none; z-index: 4; overflow: hidden; }
     #stam.show { display: block; }
     #stamF { height: 100%; width: 100%; background: #f2c14e; }
-    @media (orientation: landscape) and (pointer: coarse) { #acts { flex-direction: row; flex-wrap: wrap-reverse; justify-content: flex-end; width: 260px; bottom: calc(18px + env(safe-area-inset-bottom)); } #acts button { width: 78px; height: 48px; } #joy { bottom: calc(24px + env(safe-area-inset-bottom)); } #help { display: none !important; } #pos { font-size: 8.5px !important; top: 56px !important; } #stam { bottom: calc(10px + env(safe-area-inset-bottom)); } }
+    @media (orientation: landscape) and (pointer: coarse) { #acts { flex-direction: row; flex-wrap: wrap-reverse; justify-content: flex-end; width: 260px; bottom: calc(18px + env(safe-area-inset-bottom)); } #acts button { width: 78px; height: 48px; } #joy { bottom: calc(24px + env(safe-area-inset-bottom)); } #help { display: none !important; } #pos { font-size: 8.5px !important; top: 64px !important; } #stam { bottom: calc(10px + env(safe-area-inset-bottom)); } }
     #acts button { width: 76px; height: 54px; border-radius: 27px; border: 0; background: rgba(31,95,191,.85); color: #fff; font: 700 15px system-ui, "Hiragino Sans", sans-serif; touch-action: none; display: none; }
     #acts button.show { display: block; }
     body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -103,7 +103,7 @@
       .lb { font-size: 11px; } .lb.r1 { font-size: 12px; } .lb.r0 { font-size: 13px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-dQKzR0Pn.js"></script>
+  <script type="module" crossorigin src="./assets/index-Dv7vMKut.js"></script>
 </head>
 <body>
   <div id="bar">
@@ -121,6 +121,8 @@
   <div id="hitmark">×</div>
   <div id="gameDlg"><b id="gdTitle">鬼ごっこ</b>
     <div class="row"><div class="lab">あそびかた</div><span id="gdSub"></span><div id="gdRule"></div></div>
+    <div class="row" id="gdOni"><div class="lab" id="gdOniL">鬼の数</div><button data-on="1">1人</button><button data-on="2">2人</button><button data-on="3">3人</button></div>
+    <div class="row" id="gdWho"><div class="lab" id="gdWhoL">だれが鬼？</div><span id="gdWhoB"></span></div>
     <div class="row"><div class="lab">制限時間</div><button data-t="180">3分</button><button data-t="300">5分</button><button data-t="600">10分</button><button data-t="0">なし</button></div>
     <div class="row"><div class="lab">NPC（コンピューターの相手）</div><button data-n="1">あり</button><button data-n="0">なし</button></div>
     <div class="row" id="gdLv"><div class="lab">NPCの強さ</div><button data-lv="0">弱い</button><button data-lv="1">ふつう</button><button data-lv="2">強い</button></div>
