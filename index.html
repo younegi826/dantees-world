@@ -39,16 +39,18 @@
     #netp.show { display: block; }
     #gameDlg, #gres { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,.97); border-radius: 12px; padding: 14px 16px; z-index: 6; box-shadow: 0 2px 14px rgba(0,0,0,.3); display: none; font: 14px system-ui, "Hiragino Sans", sans-serif; text-align: center; min-width: 260px; color: #222; }
     #gameDlg.show, #gres.show { display: block; }
+    #gameDlg, #gres { max-height: calc(100vh - 80px); overflow-y: auto; }
+    @media (orientation: landscape) and (max-height: 500px) { #gameDlg, #gres { top: 6px !important; padding: 6px 12px; max-height: calc(100vh - 12px); } #gameDlg .row { margin: 3px 0 1px; } #gameDlg .lab { margin-bottom: 1px; font-size: 11px; } #gameDlg .row button { padding: 4px 9px; } #gdGo, #grClose { margin-top: 5px; padding: 7px; } #gdNo { margin-top: 4px; padding: 5px; } #gdRule { font-size: 11px; max-width: 400px; } #gdNote { display: none; } }
     #gameDlg .row { margin: 10px 0 4px; } #gameDlg .lab { font-size: 12px; color: #666; margin-bottom: 4px; }
     #gameDlg .row button { border: 1px solid #c8ccd2; background: #fff; border-radius: 8px; padding: 7px 10px; margin: 2px; font: inherit; cursor: pointer; }
     #gameDlg .row button.on { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
     #gdGo, #grClose { display: block; width: 100%; margin-top: 10px; padding: 10px; border: 0; border-radius: 8px; background: #1f5fd6; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
     #gdNo { display: block; width: 100%; margin-top: 6px; padding: 8px; border: 0; border-radius: 8px; background: #e4e6ea; color: #333; font: inherit; cursor: pointer; }
-    #gdNote { font-size: 12px; color: #666; margin-top: 6px; }
+    #gdNote { font-size: 12px; color: #666; margin-top: 6px; } #gdRule { font-size: 12px; color: #444; margin-top: 4px; max-width: 280px; margin-left: auto; margin-right: auto; } #fx { position: fixed; top: 136px; left: 50%; transform: translateX(-50%); z-index: 4; color: #fff; font: 700 13px system-ui, sans-serif; text-shadow: 0 1px 3px #000; white-space: nowrap; } @media (orientation: portrait) and (pointer: coarse) { #fx { top: calc(env(safe-area-inset-top) + 262px); } }
     #gres #grList div { margin: 6px 0; font-size: 16px; }
     #gtimer { position: fixed; top: 104px; left: 50%; transform: translateX(-50%); z-index: 4; background: rgba(0,0,0,.6); color: #fff; font: 700 16px system-ui, sans-serif; padding: 4px 12px; border-radius: 8px; display: none; }
     #gtimer.show { display: block; } #gtimer.warn { background: rgba(200,40,40,.85); }
-    @media (orientation: portrait) and (pointer: coarse) { #gameDlg, #gres { top: calc(env(safe-area-inset-top) + 100px); } #gtimer { top: calc(env(safe-area-inset-top) + 178px); } }
+    @media (orientation: portrait) and (pointer: coarse) { #gameDlg, #gres { top: calc(env(safe-area-inset-top) + 100px); } #gtimer { top: calc(env(safe-area-inset-top) + 226px); } }
     #netX { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: #e4e6ea; color: #333; font: 20px/32px sans-serif; padding: 0; cursor: pointer; }
     @media (orientation: portrait) and (pointer: coarse) { #pos, #posOpen { top: calc(env(safe-area-inset-top) + 142px) !important; } #stam { bottom: calc(env(safe-area-inset-bottom) + 104px) !important; } }
     #netp .row { margin-top: 6px; }
@@ -82,7 +84,7 @@
       .lb { font-size: 11px; } .lb.r1 { font-size: 12px; } .lb.r0 { font-size: 13px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-sXJiR0px.js"></script>
+  <script type="module" crossorigin src="./assets/index-DuG8mOk5.js"></script>
 </head>
 <body>
   <div id="bar">
@@ -98,11 +100,12 @@
   <div id="cross">+</div>
   <div id="hitmark">×</div>
   <div id="gameDlg"><b id="gdTitle">鬼ごっこ</b>
+    <div class="row"><div class="lab">あそびかた</div><span id="gdSub"></span><div id="gdRule"></div></div>
     <div class="row"><div class="lab">制限時間</div><button data-t="180">3分</button><button data-t="300">5分</button><button data-t="600">10分</button><button data-t="0">なし</button></div>
     <div class="row"><div class="lab">NPC（コンピューターの相手）</div><button data-n="1">あり</button><button data-n="0">なし</button></div>
     <div id="gdNote"></div><button id="gdGo">はじめる</button><button id="gdNo">やめる</button></div>
   <div id="gres"><b id="grTitle">終了</b><div id="grList"></div><button id="grClose">閉じる</button></div>
-  <div id="gtimer"></div>
+  <div id="gtimer"></div><div id="fx"></div>
   <div id="netp">
     <div><b>オンラインで一緒に遊ぶ</b><button id="netX" title="閉じる" aria-label="閉じる">×</button></div>
     <div class="row">部屋コード <input id="room" maxlength="12" autocomplete="off"> <button id="bJoin">入る</button> <button id="bLeave">出る</button></div>
