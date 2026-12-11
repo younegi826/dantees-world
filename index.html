@@ -69,7 +69,19 @@
     #srchHint { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: rgba(200,20,20,.8); color: #fff; font: 700 13px system-ui, sans-serif; padding: 4px 10px; border-radius: 8px; display: none; z-index: 3; pointer-events: none; }
     #blind { position: fixed; inset: 0; background: rgba(0,0,0,.93); color: #fff; z-index: 5; display: none; flex-direction: column; align-items: center; justify-content: center; font: 700 18px system-ui, "Hiragino Sans", sans-serif; pointer-events: none; }
     #blind.show { display: flex; } #blind b { font-size: 72px; margin: 8px 0; } #blind .s { font-size: 13px; color: #bbb; font-weight: 400; }
-    #acts #aSearch { background: rgba(200,30,30,.88); } #acts #aSpec { background: rgba(90,90,90,.88); font-size: 13px; }
+    :root { --btnA: .35; }
+    #acts #aSearch { background: rgba(200,30,30,var(--btnA)); } #acts #aSpec { background: rgba(90,90,90,var(--btnA)); font-size: 13px; }
+    .btnedit #acts { display: flex !important; } .btnedit #acts button, .btnedit #joy { display: block !important; outline: 2px dashed #ffd23a; outline-offset: 2px; }
+    #editBar { position: fixed; left: 50%; top: calc(8px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 9; background: rgba(0,0,0,.8); color: #fff; padding: 8px 10px; border-radius: 10px; display: none; font: 700 13px system-ui, "Hiragino Sans", sans-serif; text-align: center; white-space: nowrap; }
+    .btnedit #editBar { display: block; } #editBar button { margin: 6px 4px 0; border: 0; border-radius: 8px; padding: 7px 12px; font: 700 13px system-ui, sans-serif; }
+    #editDone { background: #1f5fd6; color: #fff; } #editReset { background: #e4e6ea; color: #333; }
+    #chatOpen { position: fixed; left: 10px; top: 252px; z-index: 4; display: none; border: 0; border-radius: 16px; width: 40px; height: 32px; background: rgba(0,0,0,.5); color: #fff; font: 16px system-ui, sans-serif; }
+    #chat { position: fixed; left: 10px; top: 288px; z-index: 4; width: min(250px, 60vw); font: 12px/1.35 system-ui, "Hiragino Sans", sans-serif; pointer-events: none; }
+    #chatLog div { background: rgba(0,0,0,.5); color: #fff; padding: 2px 7px; border-radius: 7px; margin-bottom: 2px; width: fit-content; max-width: 100%; word-break: break-all; transition: opacity .6s; }
+    #chatLog div.old { opacity: 0; } #chat.open #chatLog div.old { opacity: 1; }
+    #chatF { display: none; margin-top: 3px; pointer-events: auto; } #chat.open #chatF { display: flex; gap: 4px; }
+    #chatIn { flex: 1; min-width: 0; border: 1px solid #ccd; border-radius: 8px; padding: 6px 8px; font: 14px system-ui, sans-serif; }
+    #chatF button { border: 0; border-radius: 8px; padding: 0 10px; background: #1f5fd6; color: #fff; font: 700 13px system-ui, sans-serif; }
     #netX { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: #e4e6ea; color: #333; font: 20px/32px sans-serif; padding: 0; cursor: pointer; }
     @media (orientation: portrait) and (pointer: coarse) { #pos, #posOpen { top: calc(env(safe-area-inset-top) + 142px) !important; } #stam { bottom: calc(env(safe-area-inset-bottom) + 104px) !important; } }
     #netp .row { margin-top: 6px; }
@@ -82,14 +94,14 @@
     #stam.show { display: block; }
     #stamF { height: 100%; width: 100%; background: #f2c14e; }
     @media (orientation: landscape) and (pointer: coarse) { #acts { flex-direction: row; flex-wrap: wrap-reverse; justify-content: flex-end; width: 260px; bottom: calc(18px + env(safe-area-inset-bottom)); } #acts button { width: 78px; height: 48px; } #joy { bottom: calc(24px + env(safe-area-inset-bottom)); } #help { display: none !important; } #pos { font-size: 8.5px !important; top: 64px !important; } #stam { bottom: calc(10px + env(safe-area-inset-bottom)); } }
-    #acts button { width: 76px; height: 54px; border-radius: 27px; border: 0; background: rgba(31,95,191,.85); color: #fff; font: 700 15px system-ui, "Hiragino Sans", sans-serif; touch-action: none; display: none; }
+    #acts button { width: 76px; height: 54px; border-radius: 27px; border: 1px solid rgba(255,255,255,calc(var(--btnA) + .25)); background: rgba(31,95,191,var(--btnA)); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8); font: 700 15px system-ui, "Hiragino Sans", sans-serif; touch-action: none; display: none; }
     #acts button.show { display: block; }
     body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     /* スマホ: 左下のスティックで前後・向き、画面のドラッグで見回す */
     #joy { position: fixed; left: calc(18px + env(safe-area-inset-left)); bottom: calc(118px + env(safe-area-inset-bottom)); width: 130px; height: 130px; border-radius: 50%;
-           background: rgba(255,255,255,.28); border: 2px solid rgba(255,255,255,.75); z-index: 4; touch-action: none; display: none; }
+           background: rgba(255,255,255,calc(var(--btnA) * .6)); border: 2px solid rgba(255,255,255,calc(var(--btnA) + .3)); z-index: 4; touch-action: none; display: none; }
     #joy.show { display: block; }
-    #knob { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(31,95,191,.85); box-shadow: 0 2px 6px rgba(0,0,0,.3); pointer-events: none; }
+    #knob { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(31,95,191,calc(var(--btnA) + .15)); box-shadow: 0 2px 6px rgba(0,0,0,.3); pointer-events: none; }
     @media (max-width: 700px) {
       #bar { top: calc(8px + env(safe-area-inset-top)); padding: 4px; gap: 4px; }
       #bar { flex-wrap: wrap; justify-content: center; width: calc(100% - 24px); box-sizing: border-box; }
@@ -103,7 +115,7 @@
       .lb { font-size: 11px; } .lb.r1 { font-size: 12px; } .lb.r0 { font-size: 13px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-Dv7vMKut.js"></script>
+  <script type="module" crossorigin src="./assets/index-BSVMXrZQ.js"></script>
 </head>
 <body>
   <div id="bar">
@@ -133,9 +145,14 @@
     <div class="row"><div class="lab">軽いモード（古いスマホ向け: 影なし・遠くを省く・画質を下げる）</div><button data-l="0">オフ</button><button data-l="1">オン</button></div>
     <div class="row"><div class="lab">音</div><button data-sn="1">オン</button><button data-sn="0">オフ</button></div>
     <div class="row"><div class="lab">NPCの強さ</div><button data-lv="0">弱い</button><button data-lv="1">ふつう</button><button data-lv="2">強い</button></div>
+    <div class="row"><div class="lab">ボタンの濃さ（スマホ）</div><button data-ba="0.18">うすい</button><button data-ba="0.35">ふつう</button><button data-ba="0.7">こい</button></div>
+    <div class="row"><button id="bLayout">ボタンの配置を変える（スマホ）</button></div>
     <div class="row"><button id="bUnstuck">動けなくなったら（近くの歩ける所へ）</button></div>
     <div class="note">ミニマップは押すと隠れます（左上の「地図」でまた出る）。PC: F=サーチ（鬼・警察）、C=観戦</div></div>
   <canvas id="mmap" width="150" height="150" title="押すと隠す"></canvas><button id="mmOpen">地図</button>
+  <div id="editBar">ボタンを指で動かして、好きな所に置いてください（縦と横で別々に覚えます）<br><button id="editDone">完了</button><button id="editReset">元の配置に戻す</button></div>
+  <button id="chatOpen" title="チャット">💬</button>
+  <div id="chat"><div id="chatLog"></div><form id="chatF"><input id="chatIn" maxlength="60" placeholder="メッセージ（Enterで送る）" autocomplete="off" enterkeyhint="send"><button>送信</button></form></div>
   <div id="srch"></div><div id="srchHint">F キーでサーチ（逃げている人の位置）</div>
   <div id="blind"><div>鬼は数えています</div><b id="blindT">20</b><div class="s">みんなが隠れるまで待ってね</div></div>
   <div id="netp">
