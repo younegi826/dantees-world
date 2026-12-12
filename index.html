@@ -15,6 +15,11 @@
     #help b { color: #ffd76a; font-weight: 600; }
     #pos { position: fixed; top: 64px; right: 10px; color: #fff; background: rgba(0,0,0,.55); font: 12px/1.45 ui-monospace, Menlo, monospace; padding: 4px 8px; border-radius: 6px; z-index: 3; cursor: pointer; white-space: pre; max-width: 92vw; overflow: hidden; }
     #pos.hide, #posOpen.hide { display: none; }
+    #homeDlg { display: none; position: fixed; top: 120px; left: 50%; transform: translateX(-50%); z-index: 60; background: rgba(255,255,255,.96); border-radius: 12px; padding: 10px 12px; box-shadow: 0 4px 18px rgba(0,0,0,.25); gap: 8px; align-items: center; }
+    #homeDlg.show { display: flex; }
+    #homeDlg .hdT { white-space: nowrap; font-size: 13px; color: #444; margin-right: 4px; }
+    #homeDlg button { white-space: nowrap; font-size: 15px; padding: 8px 16px; }
+    #homeDlg button.on { background: #2b6fd6; color: #fff; }
     #pos { padding-right: 34px !important; }
     #posX { position: absolute; top: 2px; right: 2px; width: 28px; height: 28px; border: 0; border-radius: 6px; background: rgba(255,255,255,.18); color: #fff; font: 18px/28px sans-serif; padding: 0; cursor: pointer; }
     #posOpen { position: fixed; top: 64px; right: 10px; z-index: 3; border: 0; border-radius: 6px; background: rgba(0,0,0,.55); color: #fff; font: 12px sans-serif; padding: 6px 10px; cursor: pointer; }
@@ -115,13 +120,14 @@
       .lb { font-size: 11px; } .lb.r1 { font-size: 12px; } .lb.r0 { font-size: 13px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-ic3Rl0_D.js"></script>
+  <script type="module" crossorigin src="./assets/index-CZR58PoS.js"></script>
 </head>
 <body>
   <div id="bar">
     <button id="bWalk">街を歩く</button>
     <button id="bFly" class="on">上から見る</button>
     <button id="bHome">出発地点に戻る</button>
+    <div id="homeDlg"><div class="hdT">どこの出発地点へ？</div><button data-home="0">中部小</button><button data-home="1">四中</button></div>
     <button id="bTag">鬼ごっこ</button>
     <button id="bArena">対戦</button>
     <button id="bNet">オンライン</button>
