@@ -74,8 +74,8 @@
     #srchHint { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: rgba(200,20,20,.8); color: #fff; font: 700 13px system-ui, sans-serif; padding: 4px 10px; border-radius: 8px; display: none; z-index: 3; pointer-events: none; }
     #blind { position: fixed; inset: 0; background: rgba(0,0,0,.93); color: #fff; z-index: 5; display: none; flex-direction: column; align-items: center; justify-content: center; font: 700 18px system-ui, "Hiragino Sans", sans-serif; pointer-events: none; }
     #blind.show { display: flex; } #blind b { font-size: 72px; margin: 8px 0; } #blind .s { font-size: 13px; color: #bbb; font-weight: 400; }
-    :root { --btnA: .35; }
-    #acts #aSearch { background: rgba(200,30,30,var(--btnA)); } #acts #aSpec { background: rgba(90,90,90,var(--btnA)); font-size: 13px; }
+    :root { --btnA: .35; --btnS: 1; }
+    #acts #aSearch { background: rgba(200,30,30,var(--btnA)); } #acts #aWeap { white-space: nowrap; font-size: calc(12.5px * var(--btnS)); background: rgba(60,60,70,var(--btnA)); } #acts #aSpec { background: rgba(90,90,90,var(--btnA)); font-size: calc(13px * var(--btnS)); }
     .btnedit #acts { display: flex !important; } .btnedit #acts button, .btnedit #joy { display: block !important; outline: 2px dashed #ffd23a; outline-offset: 2px; }
     #editBar { position: fixed; left: 50%; top: calc(8px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 9; background: rgba(0,0,0,.8); color: #fff; padding: 8px 10px; border-radius: 10px; display: none; font: 700 13px system-ui, "Hiragino Sans", sans-serif; text-align: center; white-space: nowrap; }
     .btnedit #editBar { display: block; } #editBar button { margin: 6px 4px 0; border: 0; border-radius: 8px; padding: 7px 12px; font: 700 13px system-ui, sans-serif; }
@@ -98,15 +98,15 @@
     #stam { position: fixed; left: 50%; bottom: calc(64px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: 160px; height: 7px; border-radius: 4px; background: rgba(0,0,0,.35); display: none; z-index: 4; overflow: hidden; }
     #stam.show { display: block; }
     #stamF { height: 100%; width: 100%; background: #f2c14e; }
-    @media (orientation: landscape) and (pointer: coarse) { #acts { flex-direction: row; flex-wrap: wrap-reverse; justify-content: flex-end; width: 260px; bottom: calc(18px + env(safe-area-inset-bottom)); } #acts button { width: 78px; height: 48px; } #joy { bottom: calc(24px + env(safe-area-inset-bottom)); } #help { display: none !important; } #pos { font-size: 8.5px !important; top: 64px !important; } #stam { bottom: calc(10px + env(safe-area-inset-bottom)); } }
-    #acts button { width: 76px; height: 54px; border-radius: 27px; border: 1px solid rgba(255,255,255,calc(var(--btnA) + .25)); background: rgba(31,95,191,var(--btnA)); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8); font: 700 15px system-ui, "Hiragino Sans", sans-serif; touch-action: none; display: none; }
+    @media (orientation: landscape) and (pointer: coarse) { #acts { flex-direction: row; flex-wrap: wrap-reverse; justify-content: flex-end; width: calc(260px * var(--btnS)); bottom: calc(18px + env(safe-area-inset-bottom)); } #acts button { width: calc(78px * var(--btnS)); height: calc(48px * var(--btnS)); } #joy { bottom: calc(24px + env(safe-area-inset-bottom)); } #help { display: none !important; } #pos { font-size: 8.5px !important; top: 64px !important; } #stam { bottom: calc(10px + env(safe-area-inset-bottom)); } }
+    #acts button { width: calc(76px * var(--btnS)); height: calc(54px * var(--btnS)); border-radius: calc(27px * var(--btnS)); border: 1px solid rgba(255,255,255,calc(var(--btnA) + .25)); background: rgba(31,95,191,var(--btnA)); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8); font: 700 calc(15px * var(--btnS)) system-ui, "Hiragino Sans", sans-serif; touch-action: none; display: none; }
     #acts button.show { display: block; }
     body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     /* スマホ: 左下のスティックで前後・向き、画面のドラッグで見回す */
-    #joy { position: fixed; left: calc(18px + env(safe-area-inset-left)); bottom: calc(118px + env(safe-area-inset-bottom)); width: 130px; height: 130px; border-radius: 50%;
+    #joy { position: fixed; left: calc(18px + env(safe-area-inset-left)); bottom: calc(118px + env(safe-area-inset-bottom)); width: calc(130px * var(--btnS)); height: calc(130px * var(--btnS)); border-radius: 50%;
            background: rgba(255,255,255,calc(var(--btnA) * .6)); border: 2px solid rgba(255,255,255,calc(var(--btnA) + .3)); z-index: 4; touch-action: none; display: none; }
     #joy.show { display: block; }
-    #knob { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(31,95,191,calc(var(--btnA) + .15)); box-shadow: 0 2px 6px rgba(0,0,0,.3); pointer-events: none; }
+    #knob { position: absolute; left: 50%; top: 50%; width: calc(56px * var(--btnS)); height: calc(56px * var(--btnS)); margin: calc(-28px * var(--btnS)) 0 0 calc(-28px * var(--btnS)); border-radius: 50%; background: rgba(31,95,191,calc(var(--btnA) + .15)); box-shadow: 0 2px 6px rgba(0,0,0,.3); pointer-events: none; }
     @media (max-width: 700px) {
       #bar { top: calc(8px + env(safe-area-inset-top)); padding: 4px; gap: 4px; }
       #bar { flex-wrap: wrap; justify-content: center; width: calc(100% - 24px); box-sizing: border-box; }
@@ -120,7 +120,7 @@
       .lb { font-size: 11px; } .lb.r1 { font-size: 12px; } .lb.r0 { font-size: 13px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-DJIsdhAx.js"></script>
+  <script type="module" crossorigin src="./assets/index-CVIDWEm4.js"></script>
 </head>
 <body>
   <div id="bar">
@@ -157,6 +157,7 @@
     <div class="row"><div class="lab">音</div><button data-sn="1">オン</button><button data-sn="0">オフ</button></div>
     <div class="row"><div class="lab">NPCの強さ</div><button data-lv="0">弱い</button><button data-lv="1">ふつう</button><button data-lv="2">強い</button></div>
     <div class="row"><div class="lab">ボタンの濃さ（スマホ）</div><button data-ba="0.18">うすい</button><button data-ba="0.35">ふつう</button><button data-ba="0.7">こい</button></div>
+    <div class="row"><div class="lab">ボタンの大きさ（スマホ）</div><button data-bs="0.8">小さい</button><button data-bs="1">ふつう</button><button data-bs="1.2">大きい</button><button data-bs="1.4">とても大きい</button></div>
     <div class="row"><button id="bLayout">ボタンの配置を変える（スマホ）</button></div>
     <div class="row"><button id="bUnstuck">動けなくなったら（近くの歩ける所へ）</button></div>
     <div class="note">ミニマップは押すと隠れます（左上の「地図」でまた出る）。PC: F=サーチ（鬼・警察）、C=観戦</div></div>
