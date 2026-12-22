@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>鎌ヶ谷 3Dマップ 試作</title>
+  <title>dantees WORLD v50 | 鎌ケ谷</title>
   <style>
     html, body { margin: 0; height: 100%; overflow: hidden; background: #b9d3e8; font-family: system-ui, "Hiragino Sans", sans-serif; }
     canvas { display: block; touch-action: none; }
@@ -123,11 +123,32 @@
       #attr { font-size: 9px; max-width: 60%; }
       .lb { font-size: 11px; } .lb.r1 { font-size: 12px; } .lb.r0 { font-size: 13px; }
     }
-  </style>
-  <script type="module" crossorigin src="./assets/index-Cq8m0_M6.js"></script>
+  </style>  <script type="module" crossorigin src="./assets/index-B99QK3E0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D5j08r9z.css">
 </head>
-<body>
-  <div id="bar">
+<body class="welcome">
+<section id="front44" inert>
+ <main>
+ <div class="edition"><span class="badge50">V50</span>　千葉・鎌ケ谷　／　4 AREAS</div>
+ <h1>dantees<br><em>WORLD</em></h1>
+ <div id="home44">
+ <div class="byline">いつもの街が、今日のフィールド。</div>
+ <button id="solo44" class="mint">ひとりで遊ぶ <span>↗</span></button>
+ <button id="friends44">友達と遊ぶ <span>↗</span></button>
+ <div class="split"><button id="walk44">自由に散策</button><button id="looks44">キャラクター</button></div>
+ </div>
+ <div id="play44" hidden><button id="run44" class="mint">鬼ごっこ・ケイドロ</button><button id="fight44">個人戦・チーム戦・旗取り</button><button class="back44">← 戻る</button></div>
+ <div id="closet44" hidden><div id="people44"></div><label>シャツ <input type="color" id="shirt44"></label> <label>パンツ <input type="color" id="pants44"></label> <label>靴 <input type="color" id="shoe44"></label>
+ <button id="save44" class="mint">保存して着替える</button><div class="split"><button id="default44">元の色</button><button class="back44">戻る</button></div></div>
+ <footer><span id="boot44">街を読み込み中…</span></footer>
+ </main>
+</section>
+<button id="retry44" hidden>読み込み失敗　再読み込み</button><div id="wait44" hidden>マップと移動経路を準備中…</div>
+<dialog id="mall44"><button id="exitMall44">閉じる</button><strong>イオン鎌ヶ谷店　館内案内</strong>
+<div id="floor44"></div><canvas id="map44" width="800" height="424"></canvas><div id="shops44"></div>
+<p>中央通路の光るリングがエレベーターです。散策中に近づくと階を選べます。</p></dialog>
+  <div id="tools45" hidden><span id="meters45"></span><button id="kick45">蹴る</button><button id="recall45">手元へ</button><button id="stop45">しまう</button></div>
+  <div id="bar"><button id="menu44">DW</button><button id="here44">中部小</button>
     <button id="bWalk">街を歩く</button>
     <button id="bFly" class="on">上から見る</button>
     <button id="bHome">出発地点に戻る</button>
@@ -141,7 +162,9 @@
   </div>
   <div id="hud"></div>
   <div id="surf"></div>
-  <div id="cross">+</div>
+  <section id="battle50" hidden><div id="low50" hidden></div><div id="panel50"><strong id="hp50"></strong><span id="score50"></span><i id="hpbar50"></i><b id="ammo50"></b><i id="bar50"></i></div>
+<div id="feed50"></div><div id="hurt50" hidden>▼</div><div id="damage50" hidden></div><div id="status50"></div></section>
+<div id="rack50" hidden></div><div id="cross">+</div>
   <div id="scope"></div>
   <div id="hitmark">×</div>
   <div id="gameDlg"><b id="gdTitle">鬼ごっこ</b>
@@ -152,10 +175,14 @@
     <div class="row"><div class="lab">制限時間</div><button data-t="180">3分</button><button data-t="300">5分</button><button data-t="600">10分</button><button data-t="0">なし</button></div>
     <div class="row"><div class="lab">NPC（コンピューターの相手）</div><button data-n="1">あり</button><button data-n="0">なし</button></div>
     <div class="row" id="gdLv"><div class="lab">NPCの強さ</div><button data-lv="0">弱い</button><button data-lv="1">ふつう</button><button data-lv="2">強い</button></div>
-    <div id="gdNote"></div><button id="gdGo">はじめる</button><button id="gdNo">やめる</button></div>
-  <div id="gres"><b id="grTitle">終了</b><div id="grList"></div><button id="grClose">閉じる</button></div>
+    <label>NPC人数 <select id="npc50"><option>1</option><option>2</option><option selected>3</option></select></label>
+<div id="rules50"><label>チーム <select id="teams50"><option value="auto">自動</option><option value="order">入室順で交互</option></select></label><label>復活 <select id="delay50"><option value="1.5">1.5秒</option><option value="2.5" selected>2.5秒</option><option value="4">4秒</option></select></label>
+<label>装備 <select id="kit50"><option value="0">すべて</option><option value="1">銃器中心</option><option value="2">特殊中心</option></select></label>
+<label><input type="checkbox" id="ff50">味方にも命中</label><div class="lab">武器名で持ち替え ・ 撃つボタンをドラッグして照準を調整</div></div>
+<div id="gdNote"></div><button id="gdGo">はじめる</button><button id="gdNo">やめる</button></div>
+  <div id="gres"><b id="grTitle">終了</b><div id="grList"></div><button id="again44">もう一度</button> <button id="grClose">閉じる</button></div>
   <div id="gtimer"></div><div id="fx"></div>
-  <div id="setp"><div><b>設定</b><button id="setX" title="閉じる" aria-label="閉じる">×</button></div>
+  <div id="setp"><div class="row"><strong>プレイ設定</strong>　<select id="quality50" aria-label="画質"><option value="auto">自動</option><option value="eco">省電力</option><option value="light">軽量</option><option value="balanced">バランス</option><option value="high">高画質</option><option value="custom">カスタム</option></select></div><details class="detail50"><summary>感度・照準補助・左利き設定</summary><div id="settings50"></div></details><div class="row"><button id="physics48">壁判定　標準</button><span class="note">自分と近くのNPC ・ Rapierは追加読込</span></div><div class="row"><button id="ball45">ボールを出す</button><span id="ballNote45">ひとりで散策中のみ・初回は追加読込</span></div><div class="row" id="extra44">天候 <select id="weather44"><option>晴れ</option><option>雨</option><option>霧</option><option>雪</option></select> <button id="limit44">60 FPS</button><button id="diag44">計測表示</button><button id="amb44">環境音</button></div><div><b>設定</b><button id="setX" title="閉じる" aria-label="閉じる">×</button></div>
     <div class="row"><div class="lab">時間帯</div><button data-tod="0">昼</button><button data-tod="1">夕方</button><button data-tod="2">夜</button></div>
     <div class="row"><div class="lab">場所（ワープ）</div><button data-ar="0">中部小</button><button data-ar="1">四中</button></div>
     <div class="row"><div class="lab">軽いモード（重いとき・古いスマホ向け: 影なし・遠くを描かない・画質を下げる。上のバーの「🪶 軽い」と同じ）</div><button data-l="0">オフ</button><button data-l="1">オン</button></div>
@@ -177,8 +204,9 @@
     <div class="row">部屋コード <input id="room" maxlength="12" autocomplete="off"> <button id="bJoin">入る</button> <button id="bLeave">出る</button></div>
     <div class="row">キャラ <select id="who"></select></div>
     <div class="row">名前 <input id="nick" maxlength="10" autocomplete="off"></div>
-    <div id="netst">まだ部屋に入っていません</div>
-    <div id="plist"></div>
+    <div class="row"><button id="create44">新しい部屋を作る</button> <button id="copy44">招待リンク</button></div>
+<div id="netst">まだ部屋に入っていません</div>
+    <div id="plist"></div><div id="room44" hidden><div id="link50"></div><button id="copy50">コードをコピー</button><button id="retry50">再接続</button><div id="members44"></div><button id="ready44">準備完了</button><button id="tag44">鬼ごっこ</button><button id="battle44">対戦</button><button id="repeat44">同じ条件で再戦</button></div><div id="note44"></div>
     <div class="note">最初は部屋「dantees」。みんな「入る」を押せば同じ部屋で遊べます。別の部屋にしたいときはコードを変えて友達に伝えてください。</div>
   </div>
   <div id="labels"></div>
@@ -188,7 +216,7 @@
   <div id="help">読み込み中…</div>
   <div id="attr"></div>
   <div id="joy"><div id="knob"></div></div>
-  <div id="acts"><button id="aView">視点</button><button id="aCrouch">しゃがむ</button><button id="aShoot">撃つ</button><button id="aWeap">ハンドガン</button><button id="aScope">スコープ</button><button id="aThrow">ナイフ</button><button id="aRun">ダッシュ</button><button id="aSearch">サーチ</button><button id="aSpec">観戦</button><button id="aJump">ジャンプ</button></div>
+  <div id="acts"><button id="aView">視点</button><button id="aCrouch">しゃがむ</button><button id="aShoot">撃つ</button><button id="aWeap">ハンドガン</button><button id="reload50">装填</button><button id="aScope">スコープ</button><button id="aThrow">ナイフ</button><button id="aRun">ダッシュ</button><button id="aSearch">サーチ</button><button id="aSpec">観戦</button><button id="aJump">ジャンプ</button></div>
   <div id="stam"><div id="stamF"></div></div>
 </body>
 </html>
