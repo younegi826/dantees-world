@@ -111,6 +111,12 @@
            background: rgba(255,255,255,calc(var(--btnA) * .6)); border: 2px solid rgba(255,255,255,calc(var(--btnA) + .3)); z-index: 4; touch-action: none; display: none; }
     #joy.show { display: block; }
     #knob { position: absolute; left: 50%; top: 50%; width: calc(56px * var(--btnS)); height: calc(56px * var(--btnS)); margin: calc(-28px * var(--btnS)) 0 0 calc(-28px * var(--btnS)); border-radius: 50%; background: rgba(31,95,191,calc(var(--btnA) + .15)); box-shadow: 0 2px 6px rgba(0,0,0,.3); pointer-events: none; }
+    /* 2026-12-22 スマホで「対戦」を押すと「オンライン」に当たる → 指で押すボタンは大きく・間を広く、オンラインは列の先頭（対戦から遠く）へ */
+    @media (pointer: coarse) {
+      #bar { gap: 8px !important; }
+      #bar > button { min-width: 58px; min-height: 40px; }
+      #bar > #bNet { order: -1; margin-right: 6px; }
+    }
     @media (max-width: 700px) {
       #bar { top: calc(8px + env(safe-area-inset-top)); padding: 4px; gap: 4px; }
       #bar { flex-wrap: wrap; justify-content: center; width: calc(100% - 24px); box-sizing: border-box; }
@@ -123,13 +129,13 @@
       #attr { font-size: 9px; max-width: 60%; }
       .lb { font-size: 11px; } .lb.r1 { font-size: 12px; } .lb.r0 { font-size: 13px; }
     }
-  </style>  <script type="module" crossorigin src="./assets/index-qanjlUna.js"></script>
+  </style>  <script type="module" crossorigin src="./assets/index-TjIEQUP9.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-D5j08r9z.css">
 </head>
 <body class="welcome">
 <section id="front44" inert>
  <main>
- <div class="edition"><span class="badge50">V50.1</span>　千葉・鎌ケ谷　／　4 AREAS</div>
+ <div class="edition"><span class="badge50">V50.2</span>　千葉・鎌ケ谷　／　4 AREAS</div>
  <h1>dantees<br><em>WORLD</em></h1>
  <div id="home44">
  <div class="byline">いつもの街が、今日のフィールド。</div>
