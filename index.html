@@ -78,7 +78,7 @@
     #scope { position: fixed; inset: 0; pointer-events: none; z-index: 3; display: none; background: radial-gradient(circle at 50% 50%, transparent 0, transparent min(34vw, 34vh), rgba(0,0,0,.92) calc(min(34vw, 34vh) + 2px)); }
     #scope::before, #scope::after { content: ""; position: absolute; left: 50%; top: 50%; background: rgba(0,0,0,.85); }
     #scope::before { width: min(68vw, 68vh); height: 1.5px; transform: translate(-50%, -50%); } #scope::after { width: 1.5px; height: min(68vw, 68vh); transform: translate(-50%, -50%); }
-    #acts #aScope { background: rgba(40,90,60,var(--btnA)); }
+    #acts #aScope { background: rgba(40,90,60,var(--btnA)); } #acts #aKick { background: rgba(30,150,110,var(--btnA)); white-space: nowrap; }
     #acts #aSearch { background: rgba(200,30,30,var(--btnA)); } #acts #aWeap { white-space: nowrap; font-size: calc(12.5px * var(--btnS)); background: rgba(60,60,70,var(--btnA)); } #acts #aSpec { background: rgba(90,90,90,var(--btnA)); font-size: calc(13px * var(--btnS)); }
     .btnedit #acts { display: flex !important; } .btnedit #acts button, .btnedit #joy { display: block !important; outline: 2px dashed #ffd23a; outline-offset: 2px; }
     #editBar { position: fixed; left: 50%; top: calc(8px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 9; background: rgba(0,0,0,.8); color: #fff; padding: 8px 10px; border-radius: 10px; display: none; font: 700 13px system-ui, "Hiragino Sans", sans-serif; text-align: center; white-space: nowrap; }
@@ -129,13 +129,13 @@
       #attr { font-size: 9px; max-width: 60%; }
       .lb { font-size: 11px; } .lb.r1 { font-size: 12px; } .lb.r0 { font-size: 13px; }
     }
-  </style>  <script type="module" crossorigin src="./assets/index-GY6KIjqW.js"></script>
+  </style>  <script type="module" crossorigin src="./assets/index-RucQBoEj.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-D5j08r9z.css">
 </head>
 <body class="welcome">
 <section id="front44" inert>
  <main>
- <div class="edition"><span class="badge50">V50.12</span>　千葉・鎌ケ谷　／　4 AREAS</div>
+ <div class="edition"><span class="badge50">V50.13</span>　千葉・鎌ケ谷　／　4 AREAS</div>
  <h1>dantees<br><em>WORLD</em></h1>
  <div id="home44">
  <div class="byline">いつもの街が、今日のフィールド。</div>
@@ -222,7 +222,7 @@
   <div id="help">読み込み中…</div>
   <div id="attr"></div>
   <div id="joy"><div id="knob"></div></div>
-  <div id="acts"><button id="aView">視点</button><button id="aCrouch">しゃがむ</button><button id="aShoot">撃つ</button><button id="aWeap">ハンドガン</button><button id="reload50" style="display:none">装填</button><button id="aScope">スコープ</button><button id="aThrow">ナイフ</button><button id="aRun">ダッシュ</button><button id="aSearch">サーチ</button><button id="aSpec">観戦</button><button id="aJump">ジャンプ</button></div>
+  <div id="acts"><button id="aView">視点</button><button id="aCrouch">しゃがむ</button><button id="aShoot">撃つ</button><button id="aWeap">ハンドガン</button><button id="reload50" style="display:none">装填</button><button id="aScope">スコープ</button><button id="aThrow">ナイフ</button><button id="aRun">ダッシュ</button><button id="aSearch">サーチ</button><button id="aSpec">観戦</button><button id="aJump">ジャンプ</button><button id="aKick">🛴 乗る</button></div>
   <div id="stam"><div id="stamF"></div></div>
 </body>
 </html>
